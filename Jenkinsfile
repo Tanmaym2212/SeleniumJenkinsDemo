@@ -1,20 +1,31 @@
-pipeline{
+pipeline {
+
     agent any
-    tools{
+
+    tools {
         jdk 'JDK21'
         maven 'Maven'
     }
-    stages{
-        stages('Git Checkout'){
-            steps{
-                git branch: 'main',
-                url:'https://github.com/Tanmaym2212/SeleniumJenkinsDemo.git'
+
+    stages {
+
+        stage('Git Checkout') {
+            steps {
+                echo 'Checking out project'
             }
         }
-        stage('Selenium Testing'){
-            steps{
+
+        stage('Build') {
+            steps {
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Selenium Testing') {
+            steps {
                 bat 'mvn test'
             }
+
             post {
                 always {
                     junit 'target/surefire-reports/*.xml'
